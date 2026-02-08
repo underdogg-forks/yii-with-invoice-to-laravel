@@ -42,7 +42,7 @@ class InvoiceAmountRepository
     /**
      * Delete an invoice amount record
      */
-    public function deleteByInvoice(int $invoiceId): bool
+    public function deleteByInvoice(int $invoiceId): bool|null
     {
         $amount = $this->findByInvoice($invoiceId);
         return $amount ? $amount->delete() : false;

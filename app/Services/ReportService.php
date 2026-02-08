@@ -15,7 +15,7 @@ class ReportService
     /**
      * Generate profit analysis report
      */
-    public function generateProfitReport(Carbon $startDate, Carbon $endDate, array $parameters = []): Report
+    public function generateProfitReport(Carbon $startDate, Carbon $endDate, array $parameters = []): Report|null
     {
         $data = $this->calculateProfitData($startDate, $endDate, $parameters);
         
@@ -38,7 +38,7 @@ class ReportService
     /**
      * Generate sales summary report
      */
-    public function generateSalesReport(Carbon $startDate, Carbon $endDate, array $parameters = []): Report
+    public function generateSalesReport(Carbon $startDate, Carbon $endDate, array $parameters = []): Report|null
     {
         $data = $this->calculateSalesData($startDate, $endDate, $parameters);
         
@@ -61,7 +61,7 @@ class ReportService
     /**
      * Generate inventory report
      */
-    public function generateInventoryReport(array $parameters = []): Report
+    public function generateInventoryReport(array $parameters = []): Report|null
     {
         $data = $this->calculateInventoryData($parameters);
         

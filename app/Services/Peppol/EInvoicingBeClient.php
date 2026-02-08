@@ -7,7 +7,7 @@ use App\Enums\PeppolProvider;
 /**
  * eInvoicing.be API client
  * 
- * Handles authentication and configuration for eInvoicing.be provider.
+ * Handles authentication and configuration for eInvofinal final final icing.be provider.
  * Uses Bearer token + API key authentication.
  */
 class EInvoicingBeClient

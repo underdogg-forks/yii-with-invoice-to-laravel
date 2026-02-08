@@ -14,7 +14,7 @@ class TemplateService
     /**
      * Create a new template
      */
-    public function create(array $data): Template
+    public function create(array $data): Template|null
     {
         $data['slug'] = $data['slug'] ?? Str::slug($data['name']);
         $data['created_by'] = Auth::id();
@@ -30,7 +30,7 @@ class TemplateService
     /**
      * Update an existing template
      */
-    public function update(Template $template, array $data): Template
+    public function update(Template $template, array $data): Template|null
     {
         $oldContent = $template->content;
         
@@ -47,7 +47,7 @@ class TemplateService
     /**
      * Delete a template (soft delete)
      */
-    public function delete(Template $template): bool
+    public function delete(Template $template): bool|null
     {
         if (!$template->canBeDeleted()) {
             throw new Exception('Cannot delete template that is set as default');
@@ -90,7 +90,7 @@ class TemplateService
     /**
      * Rollback template to a specific version
      */
-    public function rollbackToVersion(Template $template, int $versionNumber): Template
+    public function rollbackToVersion(Template $template, int $versionNumber): Template|null
     {
         $version = $template->versions()
             ->where('version_number', $versionNumber)

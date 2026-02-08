@@ -15,7 +15,7 @@ class TaxRateController extends Controller
         $this->middleware(['auth', 'permission:manage-invoices']);
     }
 
-    public function index()
+    public function index(): void
     {
         $taxRates = $this->taxRateService->getAll();
         
@@ -53,7 +53,7 @@ class TaxRateController extends Controller
         include __DIR__ . '/../../../resources/views/layout.php';
     }
 
-    public function create()
+    public function create(): void
     {
         $title = 'Create Tax Rate';
         $content = '';
@@ -95,7 +95,7 @@ class TaxRateController extends Controller
             ->with('success', 'Tax rate created successfully');
     }
 
-    public function edit(int $id)
+    public function edit(int $id): void
     {
         $taxRate = $this->taxRateService->findById($id);
         

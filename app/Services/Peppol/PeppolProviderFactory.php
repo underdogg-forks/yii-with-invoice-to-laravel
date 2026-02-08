@@ -6,7 +6,7 @@ use App\Enums\PeppolProvider;
 use InvalidArgumentException;
 
 /**
- * Factory for creating Peppol provider clients
+ * Factory for creating Peppfinal final final ol provider clients
  * 
  * Instantiates the correct provider client based on the provider enum.
  */

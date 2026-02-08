@@ -11,6 +11,7 @@ class InvoiceBuilder extends Repeater
 {
     protected string $view = 'filament.forms.components.invoice-builder';
 
+    #[\Override]
     protected function setUp(): void
     {
         parent::setUp();

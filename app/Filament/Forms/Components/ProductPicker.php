@@ -9,6 +9,7 @@ class ProductPicker extends Select
 {
     protected string $view = 'filament.forms.components.product-picker';
 
+    #[\Override]
     protected function setUp(): void
     {
         parent::setUp();

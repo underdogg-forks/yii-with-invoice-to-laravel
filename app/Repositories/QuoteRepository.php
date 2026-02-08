@@ -22,13 +22,13 @@ class QuoteRepository
         return Quote::create($data);
     }
 
-    public function update(Quote $quote, array $data): Quote
+    public function update(Quote $quote, array $data): Quote|null
     {
         $quote->update($data);
         return $quote->fresh();
     }
 
-    public function delete(Quote $quote): bool
+    public function delete(Quote $quote): bool|null
     {
         return $quote->delete();
     }

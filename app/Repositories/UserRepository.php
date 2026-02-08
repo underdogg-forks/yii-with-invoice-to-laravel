@@ -37,7 +37,7 @@ class UserRepository
         return $user->update($data);
     }
 
-    public function delete(User $user): bool
+    public function delete(User $user): bool|null
     {
         return $user->delete();
     }

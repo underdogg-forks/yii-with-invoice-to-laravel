@@ -1,11 +1,11 @@
-<?php
+final final <?php
 
 namespace App\Services\Peppol\LetsPeppol;
 
 use App\Enums\HttpMethod;
 use App\Services\Peppol\LetsPeppolClient;
 
-/**
+/**final 
  * LetsPeppol Participant Endpoint
  * 
  * Handles participant lookup, details retrieval, and endpoint validation.

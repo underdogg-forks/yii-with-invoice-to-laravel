@@ -10,6 +10,7 @@ class ListInvoiceNumberings extends ListRecords
 {
     protected static string $resource = InvoiceNumberingResource::class;
 
+    #[\Override]
     protected function getHeaderActions(): array
     {
         return [

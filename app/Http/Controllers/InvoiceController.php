@@ -15,7 +15,7 @@ class InvoiceController extends Controller
         $this->middleware(['auth', 'permission:manage-invoices']);
     }
 
-    public function index(Request $request)
+    public function index(Request $request): void
     {
         $status = $request->query('status');
         $invoices = $this->invoiceService->getAll($status);
@@ -59,7 +59,7 @@ class InvoiceController extends Controller
         include __DIR__ . '/../../../resources/views/layout.php';
     }
 
-    public function create()
+    public function create(): void
     {
         $title = 'Create Invoice';
         $content = '';
@@ -105,7 +105,7 @@ class InvoiceController extends Controller
             ->with('success', 'Invoice created successfully');
     }
 
-    public function show(int $id)
+    public function show(int $id): void
     {
         $invoice = $this->invoiceService->findById($id);
         
@@ -150,7 +150,7 @@ class InvoiceController extends Controller
         include __DIR__ . '/../../../resources/views/layout.php';
     }
 
-    public function edit(int $id)
+    public function edit(int $id): void
     {
         $invoice = $this->invoiceService->findById($id);
         

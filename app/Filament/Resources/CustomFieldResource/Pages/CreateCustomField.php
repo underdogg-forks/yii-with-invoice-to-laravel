@@ -9,6 +9,7 @@ class CreateCustomField extends CreateRecord
 {
     protected static string $resource = CustomFieldResource::class;
 
+    #[\Override]
     protected function getRedirectUrl(): string
     {
         return $this->getResource()::getUrl('index');

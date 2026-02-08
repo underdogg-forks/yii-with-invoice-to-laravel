@@ -22,6 +22,7 @@ class UnitPeppolResource extends Resource
 
     protected static ?string $recordTitleAttribute = 'name';
 
+    #[\Override]
     public static function form(Form $form): Form
     {
         return $form
@@ -44,6 +45,7 @@ class UnitPeppolResource extends Resource
             ->columns(2);
     }
 
+    #[\Override]
     public static function table(Table $table): Table
     {
         return $table
@@ -74,13 +76,14 @@ class UnitPeppolResource extends Resource
                 Tables\Actions\EditAction::make(),
             ])
             ->bulkActions([
-                Tables\Actions\BulkActionGroup::make([
+                Filament\Actions\BulkActionGroup::make([
                     Tables\Actions\DeleteBulkAction::make(),
                 ]),
             ])
             ->defaultSort('code', 'asc');
     }
 
+    #[\Override]
     public static function getRelations(): array
     {
         return [
@@ -88,6 +91,7 @@ class UnitPeppolResource extends Resource
         ];
     }
 
+    #[\Override]
     public static function getPages(): array
     {
         return [

@@ -24,6 +24,7 @@ class QuoteResource extends Resource
 
     protected static ?string $recordTitleAttribute = 'quote_number';
 
+    #[\Override]
     public static function form(Form $form): Form
     {
         return $form
@@ -120,6 +121,7 @@ class QuoteResource extends Resource
             ]);
     }
 
+    #[\Override]
     public static function table(Table $table): Table
     {
         return $table
@@ -211,13 +213,14 @@ class QuoteResource extends Resource
                     ->visible(fn (Quote $record): bool => $record->status_id === QuoteStatusEnum::DRAFT->value),
             ])
             ->bulkActions([
-                Tables\Actions\BulkActionGroup::make([
+                Filament\Actions\BulkActionGroup::make([
                     Tables\Actions\DeleteBulkAction::make(),
                 ]),
             ])
             ->defaultSort('quote_date', 'desc');
     }
 
+    #[\Override]
     public static function getRelations(): array
     {
         return [
@@ -225,6 +228,7 @@ class QuoteResource extends Resource
         ];
     }
 
+    #[\Override]
     public static function getPages(): array
     {
         return [
@@ -235,6 +239,7 @@ class QuoteResource extends Resource
         ];
     }
 
+    #[\Override]
     public static function getNavigationBadge(): ?string
     {
         $count = static::getModel()::where('status_id', QuoteStatusEnum::DRAFT->value)->count();

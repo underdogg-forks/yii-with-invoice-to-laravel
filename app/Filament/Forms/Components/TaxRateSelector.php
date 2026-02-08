@@ -10,6 +10,7 @@ class TaxRateSelector extends Select
 {
     protected string $view = 'filament.forms.components.tax-rate-selector';
 
+    #[\Override]
     protected function setUp(): void
     {
         parent::setUp();

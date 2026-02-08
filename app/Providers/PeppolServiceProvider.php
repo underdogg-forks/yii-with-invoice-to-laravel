@@ -10,6 +10,7 @@ use Illuminate\Support\ServiceProvider;
 
 class PeppolServiceProvider extends ServiceProvider
 {
+    #[\Override]
     public function register(): void
     {
         $this->app->singleton(ApiClientInterface::class, function ($app) {

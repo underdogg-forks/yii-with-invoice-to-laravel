@@ -9,6 +9,7 @@ class CreateQuote extends CreateRecord
 {
     protected static string $resource = QuoteResource::class;
 
+    #[\Override]
     protected function getRedirectUrl(): string
     {
         return $this->getResource()::getUrl('index');

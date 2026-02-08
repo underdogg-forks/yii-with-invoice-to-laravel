@@ -111,8 +111,10 @@ class Communication extends Model
 
     /**
      * Format phone number
+     *
+     * @return null|string
      */
-    private function formatPhone(string $phone): string
+    private function formatPhone(string $phone): string|null
     {
         // Remove non-numeric characters
         $cleaned = preg_replace('/[^0-9]/', '', $phone);

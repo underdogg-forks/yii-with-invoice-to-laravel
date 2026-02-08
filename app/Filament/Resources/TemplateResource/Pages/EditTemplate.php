@@ -10,6 +10,7 @@ class EditTemplate extends EditRecord
 {
     protected static string $resource = TemplateResource::class;
 
+    #[\Override]
     protected function getHeaderActions(): array
     {
         return [
@@ -24,11 +25,13 @@ class EditTemplate extends EditRecord
         ];
     }
 
+    #[\Override]
     protected function getRedirectUrl(): string
     {
         return $this->getResource()::getUrl('index');
     }
 
+    #[\Override]
     protected function mutateFormDataBeforeSave(array $data): array
     {
         // Ensure only one default template per category

@@ -10,6 +10,7 @@ class ListTaxRates extends ListRecords
 {
     protected static string $resource = TaxRateResource::class;
 
+    #[\Override]
     protected function getHeaderActions(): array
     {
         return [

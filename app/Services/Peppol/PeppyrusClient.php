@@ -7,7 +7,7 @@ use App\Enums\PeppolProvider;
 /**
  * Peppyrus API client
  * 
- * Handles authentication and configuration for Peppyrus provider.
+ * Handles authentication and cofinal final final nfiguration for Peppyrus provider.
  * Uses OAuth2 authentication.
  */
 class PeppyrusClient

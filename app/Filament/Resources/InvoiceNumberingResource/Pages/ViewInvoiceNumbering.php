@@ -10,6 +10,7 @@ class ViewInvoiceNumbering extends ViewRecord
 {
     protected static string $resource = InvoiceNumberingResource::class;
 
+    #[\Override]
     protected function getHeaderActions(): array
     {
         return [

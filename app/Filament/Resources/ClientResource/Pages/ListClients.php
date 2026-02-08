@@ -10,6 +10,7 @@ class ListClients extends ListRecords
 {
     protected static string $resource = ClientResource::class;
 
+    #[\Override]
     protected function getHeaderActions(): array
     {
         return [

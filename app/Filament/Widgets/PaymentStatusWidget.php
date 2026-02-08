@@ -13,6 +13,7 @@ class PaymentStatusWidget extends ChartWidget
     
     protected static ?int $sort = 2;
 
+    #[\Override]
     protected function getData(): array
     {
         return Cache::remember('payment-status-chart', 300, function () {
@@ -42,11 +43,13 @@ class PaymentStatusWidget extends ChartWidget
         });
     }
 
+    #[\Override]
     protected function getType(): string
     {
         return 'doughnut';
     }
 
+    #[\Override]
     protected function getOptions(): array
     {
         return [

@@ -26,7 +26,7 @@ class DocumentController extends Controller
     /**
      * Download invoice PDF
      */
-    public function invoicePdf(int $id)
+    public function invoicePdf(int $id): Response
     {
         $invoice = Invoice::with(['client', 'items', 'amounts'])->findOrFail($id);
         
@@ -42,7 +42,7 @@ class DocumentController extends Controller
     /**
      * Download invoice UBL XML
      */
-    public function invoiceXml(int $id)
+    public function invoiceXml(int $id): Response
     {
         $invoice = Invoice::with(['client', 'items', 'amounts'])->findOrFail($id);
         
@@ -58,7 +58,7 @@ class DocumentController extends Controller
     /**
      * Send invoice via Peppol network
      */
-    public function sendInvoicePeppol(int $id)
+    public function sendInvoicePeppol(int $id): \Illuminate\Http\JsonResponse
     {
         $invoice = Invoice::with(['client', 'items', 'amounts'])->findOrFail($id);
         
@@ -82,7 +82,7 @@ class DocumentController extends Controller
     /**
      * Download quote PDF
      */
-    public function quotePdf(int $id)
+    public function quotePdf(int $id): Response
     {
         $quote = Quote::with(['client', 'status'])->findOrFail($id);
         
@@ -98,7 +98,7 @@ class DocumentController extends Controller
     /**
      * Download sales order PDF
      */
-    public function salesOrderPdf(int $id)
+    public function salesOrderPdf(int $id): Response
     {
         $salesOrder = SalesOrder::with(['client', 'status'])->findOrFail($id);
         

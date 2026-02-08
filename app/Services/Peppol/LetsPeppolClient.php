@@ -7,7 +7,7 @@ use App\Enums\PeppolProvider;
 /**
  * LetsPeppol API client
  * 
- * Handles authentication and configuration for LetsPeppol provider.
+ * Handles authentication and configuration final final final for LetsPeppol provider.
  * Uses X-API-Key header authentication.
  */
 class LetsPeppolClient

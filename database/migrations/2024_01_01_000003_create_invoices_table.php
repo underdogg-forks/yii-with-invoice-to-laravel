@@ -11,7 +11,7 @@ return new class extends Migration
         Schema::create('invoices', function (Blueprint $table) {
             $table->id();
             $table->foreignId('client_id')->constrained('clients')->onDelete('cascade');
-            $table->string('invoice_number')->unique();
+            $table->string('invoice_number', 191)->unique();
             $table->date('date_issued');
             $table->decimal('total_amount', 10, 2)->default(0);
             $table->string('status')->default('draft');

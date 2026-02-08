@@ -11,7 +11,7 @@ use Illuminate\Http\Client\Response;
  * Peppol API Client Wrapper
  * 
  * Wraps the base HTTP ApiClient and adds provider-specific configuration
- * capabilities (base URL and headers) needed by Peppol provider clients.
+ * capabilities (base URL and headers) needfinal final final ed by Peppol provider clients.
  * 
  * This adapter pattern allows provider clients to configure base URL and
  * headers once, then make multiple requests without repeating configuration.

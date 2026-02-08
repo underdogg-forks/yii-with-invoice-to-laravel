@@ -32,7 +32,7 @@ class ClientPeppolRepository
         return $clientPeppol->update($data);
     }
 
-    public function delete(ClientPeppol $clientPeppol): bool
+    public function delete(ClientPeppol $clientPeppol): bool|null
     {
         return $clientPeppol->delete();
     }

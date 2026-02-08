@@ -10,11 +10,13 @@ class CreateInvoiceNumbering extends CreateRecord
 {
     protected static string $resource = InvoiceNumberingResource::class;
 
+    #[\Override]
     protected function getRedirectUrl(): string
     {
         return $this->getResource()::getUrl('index');
     }
 
+    #[\Override]
     protected function handleRecordCreation(array $data): \Illuminate\Database\Eloquent\Model
     {
         return DB::transaction(function () use ($data) {

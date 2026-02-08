@@ -25,7 +25,10 @@ class UserService
         return $this->repository->findByEmail($email);
     }
 
-    public function getAll()
+    /**
+     * @psalm-return \Illuminate\Database\Eloquent\Collection<array-key, \Illuminate\Database\Eloquent\Model>
+     */
+    public function getAll(): \Illuminate\Database\Eloquent\Collection
     {
         return $this->repository->all();
     }
@@ -58,7 +61,7 @@ class UserService
         return $this->repository->update($user, $data);
     }
 
-    public function delete(int $id): bool
+    public function delete(int $id): bool|null
     {
         $user = $this->repository->find($id);
         
@@ -112,7 +115,7 @@ class UserService
     /**
      * Verify 2FA code
      */
-    public function verify2FACode(User $user, string $code): bool
+    public function verify2FACode(User $user, string $code): bool|int
     {
         if (!$user->hasTwoFactorEnabled()) {
             return false;

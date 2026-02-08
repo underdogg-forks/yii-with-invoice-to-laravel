@@ -5,7 +5,7 @@ namespace App\Services\Peppol\StoreCove;
 use App\Enums\HttpMethod;
 use App\Services\Peppol\StoreCoveClient;
 
-/**
+final /**
  * StoreCove Delivery Status Endpoint
  * 
  * Handles delivery status tracking, history, and acknowledgments.

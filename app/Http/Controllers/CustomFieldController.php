@@ -15,14 +15,14 @@ class CustomFieldController extends Controller
         $this->middleware(['auth', 'permission:manage-settings']);
     }
 
-    public function index()
+    public function index(): \Illuminate\Contracts\View\View
     {
         $customFields = $this->customFieldService->getAll();
         
         return view('custom-fields.index', compact('customFields'));
     }
 
-    public function create()
+    public function create(): \Illuminate\Contracts\View\View
     {
         return view('custom-fields.create');
     }
@@ -44,7 +44,7 @@ class CustomFieldController extends Controller
             ->with('success', 'Custom field created successfully');
     }
 
-    public function edit(int $id)
+    public function edit(int $id): \Illuminate\Contracts\View\View
     {
         $customField = $this->customFieldService->getById($id);
         

@@ -9,6 +9,7 @@ class ClientSelector extends Select
 {
     protected string $view = 'filament.forms.components.client-selector';
 
+    #[\Override]
     protected function setUp(): void
     {
         parent::setUp();

@@ -23,6 +23,7 @@ class TemplateResource extends Resource
 
     protected static ?string $recordTitleAttribute = 'name';
 
+    #[\Override]
     public static function form(Form $form): Form
     {
         return $form
@@ -114,6 +115,7 @@ class TemplateResource extends Resource
             ]);
     }
 
+    #[\Override]
     public static function table(Table $table): Table
     {
         return $table
@@ -196,7 +198,7 @@ class TemplateResource extends Resource
                     }),
             ])
             ->bulkActions([
-                Tables\Actions\BulkActionGroup::make([
+                Filament\Actions\BulkActionGroup::make([
                     Tables\Actions\DeleteBulkAction::make()
                         ->action(function ($records) {
                             foreach ($records as $record) {
@@ -210,6 +212,7 @@ class TemplateResource extends Resource
             ]);
     }
 
+    #[\Override]
     public static function getRelations(): array
     {
         return [
@@ -217,6 +220,7 @@ class TemplateResource extends Resource
         ];
     }
 
+    #[\Override]
     public static function getPages(): array
     {
         return [

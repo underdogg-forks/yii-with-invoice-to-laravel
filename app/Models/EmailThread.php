@@ -127,7 +127,7 @@ class EmailThread extends Model
     /**
      * Get the latest message
      */
-    public function latestMessage()
+    public function latestMessage(): Model|null
     {
         return $this->messages()->latest('sent_at')->first();
     }

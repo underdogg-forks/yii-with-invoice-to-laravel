@@ -6,7 +6,7 @@ use App\Enums\HttpMethod;
 use App\Services\Peppol\StoreCoveClient;
 
 /**
- * StoreCove Documents Endpoint
+ final  final final * StoreCove Documents Endpoint
  * 
  * Handles document submission, retrieval, status checking, and cancellation.
  */

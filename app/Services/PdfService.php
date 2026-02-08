@@ -99,9 +99,10 @@ class PdfService
      *
      * @param Invoice $invoice
      * @param string $template
-     * @return string
+     *
+     * @return false|string
      */
-    protected function getInvoiceHtml(Invoice $invoice, string $template): string
+    protected function getInvoiceHtml(Invoice $invoice, string $template): string|false
     {
         $invoice->load(['client', 'items', 'amounts', 'numbering', 'status']);
         
@@ -121,9 +122,10 @@ class PdfService
      *
      * @param Quote $quote
      * @param string $template
-     * @return string
+     *
+     * @return false|string
      */
-    protected function getQuoteHtml(Quote $quote, string $template): string
+    protected function getQuoteHtml(Quote $quote, string $template): string|false
     {
         $quote->load(['client', 'user', 'status']);
         
@@ -143,9 +145,10 @@ class PdfService
      *
      * @param SalesOrder $salesOrder
      * @param string $template
-     * @return string
+     *
+     * @return false|string
      */
-    protected function getSalesOrderHtml(SalesOrder $salesOrder, string $template): string
+    protected function getSalesOrderHtml(SalesOrder $salesOrder, string $template): string|false
     {
         $salesOrder->load(['client', 'user', 'status', 'quote']);
         

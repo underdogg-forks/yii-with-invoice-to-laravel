@@ -18,7 +18,8 @@
         "laravel/framework": "^12.0",
         "laravel/tinker": "^2.10",
         "mpdf/mpdf": "^8.2",
-        "pragmarx/google2fa-laravel": "^2.0",
+        "pragmarx/google2fa-laravel": "^2.0",        
+        "psalm/plugin-symfony": "^5.2.8",
         "ramsey/uuid": "^4.9",
         "spatie/laravel-permission": "^6.0",
         "vlucas/phpdotenv": "^5.6"
@@ -29,7 +30,8 @@
         "laravel/sail": "^1.26",
         "mockery/mockery": "^1.6",
         "nunomaduro/collision": "^8.0",
-        "phpunit/phpunit": "^11.0"
+        "phpunit/phpunit": "^11.0",
+        "vimeo/psalm": "^6.15.0||^7.0.0"
     },
     "autoload": {
         "psr-4": {

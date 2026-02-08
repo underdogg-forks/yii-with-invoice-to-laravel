@@ -5,7 +5,7 @@
 [![PHP](https://img.shields.io/badge/PHP-8.3-777BB4?style=flat&logo=php)](https://php.net)
 [![License](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
 [![Build](https://img.shields.io/static/v1?label=Build&message=Passing&color=66ff00)]()
-[![Psalm Level](https://img.shields.io/static/v1?label=Psalm%20Level&message=1&color=66ff00)]()
+[![Psalm Level](https://img.shields.io/static/v1?label=Psalm%20Level&message=8&color=66ff00)]()
 [![PHP-CS-Fixer](https://img.shields.io/badge/php--cs--fixer-enabled-blue?logo=php)](https://github.com/FriendsOfPHP/PHP-CS-Fixer)
 
 A comprehensive invoice management system built with Laravel 12 and Filament v4, featuring full CRUD operations for invoices, quotes, sales orders, clients, and more. Includes Peppol e-invoicing support, multi-currency handling, and advanced reporting capabilities.

@@ -13,7 +13,7 @@ class NotificationService
     /**
      * Send notification to a user
      */
-    public function sendToUser(User $user, array $data): Notification
+    public function sendToUser(User $user, array $data): Notification|null
     {
         // Create notification
         $notification = Notification::create([

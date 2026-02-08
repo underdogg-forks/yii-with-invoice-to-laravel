@@ -10,6 +10,7 @@ class ViewTaxRate extends ViewRecord
 {
     protected static string $resource = TaxRateResource::class;
 
+    #[\Override]
     protected function getHeaderActions(): array
     {
         return [

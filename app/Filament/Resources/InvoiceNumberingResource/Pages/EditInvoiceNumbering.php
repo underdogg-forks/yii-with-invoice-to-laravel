@@ -12,6 +12,7 @@ class EditInvoiceNumbering extends EditRecord
 {
     protected static string $resource = InvoiceNumberingResource::class;
 
+    #[\Override]
     protected function getHeaderActions(): array
     {
         return [
@@ -31,11 +32,13 @@ class EditInvoiceNumbering extends EditRecord
         ];
     }
 
+    #[\Override]
     protected function getRedirectUrl(): string
     {
         return $this->getResource()::getUrl('index');
     }
 
+    #[\Override]
     protected function mutateFormDataBeforeSave(array $data): array
     {
         // Ensure only one default numbering scheme

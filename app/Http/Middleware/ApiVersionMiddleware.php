@@ -49,8 +49,10 @@ class ApiVersionMiddleware
 
     /**
      * Extract version from request.
+     *
+     * @return array|null|string
      */
-    protected function extractVersion(Request $request): ?string
+    protected function extractVersion(Request $request): array|string|null
     {
         // Check header
         $accept = $request->header('Accept');

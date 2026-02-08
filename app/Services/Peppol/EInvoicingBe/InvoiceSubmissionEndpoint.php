@@ -6,7 +6,7 @@ use App\Enums\HttpMethod;
 use App\Services\Peppol\EInvoicingBeClient;
 
 /**
- * eInvoicing.be Invoice Submission Endpoint
+ * eInvoicing.bfinal final final e Invoice Submission Endpoint
  * 
  * Handles invoice submission, status checking, and cancellation for Belgian market.
  */

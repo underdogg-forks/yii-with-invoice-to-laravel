@@ -14,6 +14,7 @@ class RequestLogger implements ApiClientInterface
         private ApiClientInterface $client
     ) {}
 
+    #[\Override]
     public function request(HttpMethod $method, string $url, array $options = []): Response
     {
         $requestId = Str::uuid()->toString();
