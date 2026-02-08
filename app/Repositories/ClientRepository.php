@@ -12,13 +12,13 @@ class ClientRepository
         return Client::create($data);
     }
 
-    public function update(Client $client, array $data): Client
+    public function update(Client $client, array $data): Client|null
     {
         $client->update($data);
         return $client->fresh();
     }
 
-    public function delete(Client $client): bool
+    public function delete(Client $client): bool|null
     {
         return $client->delete();
     }
@@ -73,14 +73,14 @@ class ClientRepository
             ->get();
     }
 
-    public function restore(int $id): Client
+    public function restore(int $id): Client|null
     {
         $client = Client::withTrashed()->findOrFail($id);
         $client->restore();
         return $client->fresh();
     }
 
-    public function forceDelete(Client $client): bool
+    public function forceDelete(Client $client): bool|null
     {
         return $client->forceDelete();
     }

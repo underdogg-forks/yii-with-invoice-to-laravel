@@ -17,12 +17,18 @@ class PaymentPeppolService
         return $this->repository->find($id);
     }
 
-    public function getByInvoiceId(int $invId)
+    /**
+     * @psalm-return \Illuminate\Database\Eloquent\Collection<array-key, \Illuminate\Database\Eloquent\Model>
+     */
+    public function getByInvoiceId(int $invId): \Illuminate\Database\Eloquent\Collection
     {
         return $this->repository->findByInvoiceId($invId);
     }
 
-    public function getAll()
+    /**
+     * @psalm-return \Illuminate\Database\Eloquent\Collection<array-key, \Illuminate\Database\Eloquent\Model>
+     */
+    public function getAll(): \Illuminate\Database\Eloquent\Collection
     {
         return $this->repository->all();
     }
@@ -54,7 +60,7 @@ class PaymentPeppolService
         return $this->repository->update($paymentPeppol, $data);
     }
 
-    public function delete(int $id): bool
+    public function delete(int $id): bool|null
     {
         $paymentPeppol = $this->repository->find($id);
         

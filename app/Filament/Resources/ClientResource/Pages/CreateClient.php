@@ -9,6 +9,7 @@ class CreateClient extends CreateRecord
 {
     protected static string $resource = ClientResource::class;
 
+    #[\Override]
     protected function getRedirectUrl(): string
     {
         return $this->getResource()::getUrl('index');

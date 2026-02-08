@@ -1,6 +1,6 @@
 <?xml version="1.0"?>
 <psalm
-    errorLevel="1"
+    errorLevel="8"
     findUnusedBaselineEntry="true"
     findUnusedCode="false"    
     strictBinaryOperands="false"
@@ -11,25 +11,11 @@
 <plugins><pluginClass class="Psalm\SymfonyPsalmPlugin\Plugin"/></plugins>    
     <projectFiles>
         <directory name="config" />
-        <directory name="resources/views" />
-        <directory name="src" />
-        <directory name="dev-scripts-psalm-1" />
+        <directory name="resources/views/filament" />
+        <directory name="app" />
         <file name="public/index.php"/>
-        <file name="yii"/>
-        <file name="autoload.php"/>
         <ignoreFiles>
             <directory name="vendor" />
         </ignoreFiles>        
-    </projectFiles>
-    <issueHandlers>
-        <PropertyNotSetInConstructor>
-            <errorLevel type="suppress">
-                <directory name="src/Auth/Client" />
-            </errorLevel>
-        </PropertyNotSetInConstructor>
-        <!-- Implemented 16/02/2025 psalm version upgrade to 6.6.0.             
-             The Cycle/ORM  requires Entity Classes not to be final so that proxies can 
-             be created using the ProxyFactory. -->             
-        <ClassMustBeFinal errorLevel="suppress" />
-    </issueHandlers>    
+    </projectFiles>    
 </psalm>

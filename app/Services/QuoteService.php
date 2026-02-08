@@ -39,7 +39,7 @@ class QuoteService
         return $this->repository->create($data);
     }
 
-    public function update(int $id, QuoteDTO $dto): Quote
+    public function update(int $id, QuoteDTO $dto): Quote|null
     {
         $quote = $this->repository->findById($id);
         
@@ -53,7 +53,7 @@ class QuoteService
         return $this->repository->update($quote, $data);
     }
 
-    public function delete(int $id): bool
+    public function delete(int $id): bool|null
     {
         $quote = $this->repository->findById($id);
         
@@ -69,37 +69,55 @@ class QuoteService
         return $this->repository->findById($id);
     }
 
-    public function getAll()
+    /**
+     * @psalm-return \Illuminate\Database\Eloquent\Collection<array-key, \Illuminate\Database\Eloquent\Model>
+     */
+    public function getAll(): \Illuminate\Database\Eloquent\Collection
     {
         return $this->repository->getAll();
     }
 
-    public function search(string $term)
+    /**
+     * @psalm-return \Illuminate\Database\Eloquent\Collection<array-key, \Illuminate\Database\Eloquent\Model>
+     */
+    public function search(string $term): \Illuminate\Database\Eloquent\Collection
     {
         return $this->repository->search($term);
     }
 
-    public function getDraft()
+    /**
+     * @psalm-return \Illuminate\Database\Eloquent\Collection<array-key, \Illuminate\Database\Eloquent\Model>
+     */
+    public function getDraft(): \Illuminate\Database\Eloquent\Collection
     {
         return $this->repository->getDraft();
     }
 
-    public function getApproved()
+    /**
+     * @psalm-return \Illuminate\Database\Eloquent\Collection<array-key, \Illuminate\Database\Eloquent\Model>
+     */
+    public function getApproved(): \Illuminate\Database\Eloquent\Collection
     {
         return $this->repository->getApproved();
     }
 
-    public function getExpired()
+    /**
+     * @psalm-return \Illuminate\Database\Eloquent\Collection<array-key, \Illuminate\Database\Eloquent\Model>
+     */
+    public function getExpired(): \Illuminate\Database\Eloquent\Collection
     {
         return $this->repository->getExpired();
     }
 
-    public function getActive()
+    /**
+     * @psalm-return \Illuminate\Database\Eloquent\Collection<array-key, \Illuminate\Database\Eloquent\Model>
+     */
+    public function getActive(): \Illuminate\Database\Eloquent\Collection
     {
         return $this->repository->getActive();
     }
 
-    public function markAsSent(int $id): Quote
+    public function markAsSent(int $id): Quote|null
     {
         $quote = $this->repository->findById($id);
         
@@ -115,7 +133,7 @@ class QuoteService
         ]);
     }
 
-    public function markAsViewed(int $id): Quote
+    public function markAsViewed(int $id): Quote|null
     {
         $quote = $this->repository->findById($id);
         
@@ -135,7 +153,7 @@ class QuoteService
         ]);
     }
 
-    public function approve(int $id, int $userId): Quote
+    public function approve(int $id, int $userId): Quote|null
     {
         $quote = $this->repository->findById($id);
         
@@ -156,7 +174,7 @@ class QuoteService
         ]);
     }
 
-    public function reject(int $id, int $userId, ?string $reason = null): Quote
+    public function reject(int $id, int $userId, ?string $reason = null): Quote|null
     {
         $quote = $this->repository->findById($id);
         
@@ -219,7 +237,10 @@ class QuoteService
         return $salesOrder;
     }
 
-    public function getByClient(int $clientId)
+    /**
+     * @psalm-return \Illuminate\Database\Eloquent\Collection<array-key, \Illuminate\Database\Eloquent\Model>
+     */
+    public function getByClient(int $clientId): \Illuminate\Database\Eloquent\Collection
     {
         return $this->repository->getByClient($clientId);
     }

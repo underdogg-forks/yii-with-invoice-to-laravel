@@ -10,6 +10,7 @@ class ListPaymentPeppols extends ListRecords
 {
     protected static string $resource = PaymentPeppolResource::class;
 
+    #[\Override]
     protected function getHeaderActions(): array
     {
         return [

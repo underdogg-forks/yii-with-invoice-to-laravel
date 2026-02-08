@@ -10,6 +10,7 @@ class ViewUnitPeppol extends ViewRecord
 {
     protected static string $resource = UnitPeppolResource::class;
 
+    #[\Override]
     protected function getHeaderActions(): array
     {
         return [

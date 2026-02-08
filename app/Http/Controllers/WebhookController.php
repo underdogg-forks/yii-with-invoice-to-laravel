@@ -10,7 +10,7 @@ class WebhookController extends Controller
     /**
      * Handle StoreCove webhook
      */
-    public function storecove(Request $request)
+    public function storecove(Request $request): \Illuminate\Http\JsonResponse
     {
         try {
             $payload = $request->all();

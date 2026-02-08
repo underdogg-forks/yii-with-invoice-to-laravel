@@ -15,7 +15,7 @@ class ClientController extends Controller
         $this->middleware(['auth', 'permission:manage-clients']);
     }
 
-    public function index(Request $request)
+    public function index(Request $request): \Illuminate\Contracts\View\View
     {
         $search = $request->get('search');
         $group = $request->get('group');
@@ -29,7 +29,7 @@ class ClientController extends Controller
         return view('clients.index', compact('clients', 'search', 'group', 'active'));
     }
 
-    public function create()
+    public function create(): \Illuminate\Contracts\View\View
     {
         return view('clients.create');
     }
@@ -68,7 +68,7 @@ class ClientController extends Controller
             ->with('success', 'Client created successfully');
     }
 
-    public function show(int $id)
+    public function show(int $id): \Illuminate\Contracts\View\View
     {
         $client = $this->clientService->getById($id);
         
@@ -79,7 +79,7 @@ class ClientController extends Controller
         return view('clients.show', compact('client'));
     }
 
-    public function edit(int $id)
+    public function edit(int $id): \Illuminate\Contracts\View\View
     {
         $client = $this->clientService->getById($id);
         

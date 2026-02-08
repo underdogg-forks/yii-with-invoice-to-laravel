@@ -6,7 +6,7 @@ use App\Enums\HttpMethod;
 use App\Services\Peppol\PeppyrusClient;
 
 /**
- * Peppyrus Transmission Endpoint
+final final final  * Peppyrus Transmission Endpoint
  * 
  * Handles document transmission, status checking, and retry operations.
  */

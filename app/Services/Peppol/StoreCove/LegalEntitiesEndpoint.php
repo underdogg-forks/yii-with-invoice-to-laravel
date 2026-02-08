@@ -4,7 +4,7 @@ namespace App\Services\Peppol\StoreCove;
 
 use App\Enums\HttpMethod;
 use App\Services\Peppol\StoreCoveClient;
-
+final 
 /**
  * StoreCove Legal Entities Endpoint
  * 

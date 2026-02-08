@@ -10,6 +10,7 @@ class ViewCustomField extends ViewRecord
 {
     protected static string $resource = CustomFieldResource::class;
 
+    #[\Override]
     protected function getHeaderActions(): array
     {
         return [

@@ -10,6 +10,7 @@ class ViewClient extends ViewRecord
 {
     protected static string $resource = ClientResource::class;
 
+    #[\Override]
     protected function getHeaderActions(): array
     {
         return [

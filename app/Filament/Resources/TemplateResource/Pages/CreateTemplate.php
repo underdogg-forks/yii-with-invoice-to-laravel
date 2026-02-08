@@ -9,11 +9,13 @@ class CreateTemplate extends CreateRecord
 {
     protected static string $resource = TemplateResource::class;
 
+    #[\Override]
     protected function getRedirectUrl(): string
     {
         return $this->getResource()::getUrl('index');
     }
 
+    #[\Override]
     protected function mutateFormDataBeforeCreate(array $data): array
     {
         // Set created_by to current user

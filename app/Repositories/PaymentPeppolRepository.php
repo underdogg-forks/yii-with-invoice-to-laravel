@@ -32,7 +32,7 @@ class PaymentPeppolRepository
         return $paymentPeppol->update($data);
     }
 
-    public function delete(PaymentPeppol $paymentPeppol): bool
+    public function delete(PaymentPeppol $paymentPeppol): bool|null
     {
         return $paymentPeppol->delete();
     }

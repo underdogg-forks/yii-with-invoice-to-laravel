@@ -12,6 +12,7 @@ class InvoiceStatsWidget extends BaseWidget
 {
     protected static ?int $sort = 1;
 
+    #[\Override]
     protected function getStats(): array
     {
         return Cache::remember('invoice-stats-widget', 300, function () {

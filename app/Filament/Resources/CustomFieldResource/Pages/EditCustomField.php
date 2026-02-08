@@ -10,6 +10,7 @@ class EditCustomField extends EditRecord
 {
     protected static string $resource = CustomFieldResource::class;
 
+    #[\Override]
     protected function getHeaderActions(): array
     {
         return [
@@ -18,6 +19,7 @@ class EditCustomField extends EditRecord
         ];
     }
 
+    #[\Override]
     protected function getRedirectUrl(): string
     {
         return $this->getResource()::getUrl('index');

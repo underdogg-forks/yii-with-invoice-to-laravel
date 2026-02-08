@@ -15,7 +15,7 @@ class ProductController extends Controller
         $this->middleware(['auth', 'permission:manage-products']);
     }
 
-    public function index()
+    public function index(): void
     {
         $products = $this->productService->getAll();
         
@@ -55,7 +55,7 @@ class ProductController extends Controller
         include __DIR__ . '/../../../resources/views/layout.php';
     }
 
-    public function create()
+    public function create(): void
     {
         $title = 'Create Product';
         $content = '';
@@ -101,7 +101,7 @@ class ProductController extends Controller
             ->with('success', 'Product created successfully');
     }
 
-    public function edit(int $id)
+    public function edit(int $id): void
     {
         $product = $this->productService->findById($id);
         

@@ -10,6 +10,7 @@ class ListClientPeppols extends ListRecords
 {
     protected static string $resource = ClientPeppolResource::class;
 
+    #[\Override]
     protected function getHeaderActions(): array
     {
         return [

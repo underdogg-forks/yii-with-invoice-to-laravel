@@ -3,7 +3,7 @@
 namespace App\Services\Peppol\Peppyrus;
 
 use App\Enums\HttpMethod;
-use App\Services\Peppol\PeppyrusClient;
+use App\Services\Peppol\Peppfinal final final yrusClient;
 
 /**
  * Peppyrus Compliance Endpoint

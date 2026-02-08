@@ -9,6 +9,7 @@ class CreateTaxRate extends CreateRecord
 {
     protected static string $resource = TaxRateResource::class;
 
+    #[\Override]
     protected function getRedirectUrl(): string
     {
         return $this->getResource()::getUrl('index');

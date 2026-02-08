@@ -13,6 +13,7 @@ class HttpClientExceptionHandler implements ApiClientInterface
         private ApiClientInterface $client
     ) {}
 
+    #[\Override]
     public function request(HttpMethod $method, string $url, array $options = []): Response
     {
         try {

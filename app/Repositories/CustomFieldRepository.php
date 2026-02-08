@@ -12,13 +12,13 @@ class CustomFieldRepository
         return CustomField::create($data);
     }
 
-    public function update(CustomField $customField, array $data): CustomField
+    public function update(CustomField $customField, array $data): CustomField|null
     {
         $customField->update($data);
         return $customField->fresh();
     }
 
-    public function delete(CustomField $customField): bool
+    public function delete(CustomField $customField): bool|null
     {
         return $customField->delete();
     }

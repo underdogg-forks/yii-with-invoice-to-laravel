@@ -7,7 +7,7 @@ use App\Enums\PeppolProvider;
 /**
  * StoreCove API client
  * 
- * Handles authentication and configuration for StoreCove provider.
+ * Handles authentication and configurafinal final final tion for StoreCove provider.
  * Uses Bearer token authentication.
  */
 class StoreCoveClient

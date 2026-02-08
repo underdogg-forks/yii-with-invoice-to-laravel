@@ -22,7 +22,10 @@ class UnitPeppolService
         return $this->repository->findByUnitId($unitId);
     }
 
-    public function getAll()
+    /**
+     * @psalm-return \Illuminate\Database\Eloquent\Collection<array-key, \Illuminate\Database\Eloquent\Model>
+     */
+    public function getAll(): \Illuminate\Database\Eloquent\Collection
     {
         return $this->repository->all();
     }
@@ -49,7 +52,7 @@ class UnitPeppolService
         return $this->repository->update($unitPeppol, $data);
     }
 
-    public function delete(int $id): bool
+    public function delete(int $id): bool|null
     {
         $unitPeppol = $this->repository->find($id);
         

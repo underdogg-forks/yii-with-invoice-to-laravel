@@ -24,6 +24,7 @@ class SalesOrderResource extends Resource
 
     protected static ?string $recordTitleAttribute = 'so_number';
 
+    #[\Override]
     public static function form(Form $form): Form
     {
         return $form
@@ -126,6 +127,7 @@ class SalesOrderResource extends Resource
             ]);
     }
 
+    #[\Override]
     public static function table(Table $table): Table
     {
         return $table
@@ -270,13 +272,14 @@ class SalesOrderResource extends Resource
                     ->visible(fn (SalesOrder $record): bool => $record->status_id === SalesOrderStatusEnum::PENDING->value),
             ])
             ->bulkActions([
-                Tables\Actions\BulkActionGroup::make([
+                Filament\Actions\BulkActionGroup::make([
                     Tables\Actions\DeleteBulkAction::make(),
                 ]),
             ])
             ->defaultSort('order_date', 'desc');
     }
 
+    #[\Override]
     public static function getRelations(): array
     {
         return [
@@ -284,6 +287,7 @@ class SalesOrderResource extends Resource
         ];
     }
 
+    #[\Override]
     public static function getPages(): array
     {
         return [
@@ -294,6 +298,7 @@ class SalesOrderResource extends Resource
         ];
     }
 
+    #[\Override]
     public static function getNavigationBadge(): ?string
     {
         $count = static::getModel()::where('status_id', SalesOrderStatusEnum::PENDING->value)->count();

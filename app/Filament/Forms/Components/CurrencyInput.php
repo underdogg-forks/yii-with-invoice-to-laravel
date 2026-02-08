@@ -8,6 +8,7 @@ class CurrencyInput extends TextInput
 {
     protected string $view = 'filament.forms.components.currency-input';
 
+    #[\Override]
     protected function setUp(): void
     {
         parent::setUp();

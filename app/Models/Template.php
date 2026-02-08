@@ -128,7 +128,7 @@ class Template extends Model
     /**
      * Get the latest version
      */
-    public function latestVersion()
+    public function latestVersion(): Model|null
     {
         return $this->versions()->latest('version_number')->first();
     }

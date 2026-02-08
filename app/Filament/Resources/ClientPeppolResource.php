@@ -22,6 +22,7 @@ class ClientPeppolResource extends Resource
 
     protected static ?string $recordTitleAttribute = 'endpointid';
 
+    #[\Override]
     public static function form(Form $form): Form
     {
         return $form
@@ -124,6 +125,7 @@ class ClientPeppolResource extends Resource
             ]);
     }
 
+    #[\Override]
     public static function table(Table $table): Table
     {
         return $table
@@ -164,13 +166,14 @@ class ClientPeppolResource extends Resource
                 Tables\Actions\EditAction::make(),
             ])
             ->bulkActions([
-                Tables\Actions\BulkActionGroup::make([
+                Filament\Actions\BulkActionGroup::make([
                     Tables\Actions\DeleteBulkAction::make(),
                 ]),
             ])
             ->defaultSort('created_at', 'desc');
     }
 
+    #[\Override]
     public static function getRelations(): array
     {
         return [
@@ -178,6 +181,7 @@ class ClientPeppolResource extends Resource
         ];
     }
 
+    #[\Override]
     public static function getPages(): array
     {
         return [

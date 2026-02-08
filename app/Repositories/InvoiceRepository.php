@@ -39,7 +39,7 @@ class InvoiceRepository
     /**
      * Get all invoices with pagination
      */
-    public function paginate(int $perPage = 15)
+    public function paginate(int $perPage = 15): \Illuminate\Pagination\LengthAwarePaginator
     {
         return Invoice::with(['client', 'status', 'amount'])
             ->orderBy('created_at', 'desc')

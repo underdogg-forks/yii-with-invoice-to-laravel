@@ -10,6 +10,7 @@ class ViewQuote extends ViewRecord
 {
     protected static string $resource = QuoteResource::class;
 
+    #[\Override]
     protected function getHeaderActions(): array
     {
         return [

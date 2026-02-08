@@ -22,6 +22,7 @@ class PaymentPeppolResource extends Resource
 
     protected static ?string $recordTitleAttribute = 'provider';
 
+    #[\Override]
     public static function form(Form $form): Form
     {
         return $form
@@ -33,6 +34,7 @@ class PaymentPeppolResource extends Resource
             ]);
     }
 
+    #[\Override]
     public static function table(Table $table): Table
     {
         return $table
@@ -58,13 +60,14 @@ class PaymentPeppolResource extends Resource
                 Tables\Actions\EditAction::make(),
             ])
             ->bulkActions([
-                Tables\Actions\BulkActionGroup::make([
+                Filament\Actions\BulkActionGroup::make([
                     Tables\Actions\DeleteBulkAction::make(),
                 ]),
             ])
             ->defaultSort('created_at', 'desc');
     }
 
+    #[\Override]
     public static function getRelations(): array
     {
         return [
@@ -72,6 +75,7 @@ class PaymentPeppolResource extends Resource
         ];
     }
 
+    #[\Override]
     public static function getPages(): array
     {
         return [

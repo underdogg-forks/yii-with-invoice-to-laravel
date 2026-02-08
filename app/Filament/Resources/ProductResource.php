@@ -22,6 +22,7 @@ class ProductResource extends Resource
 
     protected static ?string $recordTitleAttribute = 'product_name';
 
+    #[\Override]
     public static function form(Form $form): Form
     {
         return $form
@@ -73,6 +74,7 @@ class ProductResource extends Resource
             ]);
     }
 
+    #[\Override]
     public static function table(Table $table): Table
     {
         return $table
@@ -109,13 +111,14 @@ class ProductResource extends Resource
                 Tables\Actions\EditAction::make(),
             ])
             ->bulkActions([
-                Tables\Actions\BulkActionGroup::make([
+                Filament\Actions\BulkActionGroup::make([
                     Tables\Actions\DeleteBulkAction::make(),
                 ]),
             ])
             ->defaultSort('product_name', 'asc');
     }
 
+    #[\Override]
     public static function getRelations(): array
     {
         return [
@@ -123,6 +126,7 @@ class ProductResource extends Resource
         ];
     }
 
+    #[\Override]
     public static function getPages(): array
     {
         return [

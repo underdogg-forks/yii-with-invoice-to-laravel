@@ -26,7 +26,7 @@ class CustomFieldService
         return $this->repository->create($data);
     }
 
-    public function update(int $id, CustomFieldDTO $dto): CustomField
+    public function update(int $id, CustomFieldDTO $dto): CustomField|null
     {
         $data = $dto->toArray();
         unset($data['id']);
@@ -40,7 +40,7 @@ class CustomFieldService
         return $this->repository->update($customField, $data);
     }
 
-    public function delete(int $id): bool
+    public function delete(int $id): bool|null
     {
         $customField = $this->repository->findById($id);
         return $this->repository->delete($customField);

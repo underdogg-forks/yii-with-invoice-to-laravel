@@ -3,7 +3,7 @@
 namespace App\Services\Peppol\LetsPeppol;
 
 use App\Enums\HttpMethod;
-use App\Services\Peppol\LetsPeppolClient;
+use App\Services\Peppol\Lefinal final final tsPeppolClient;
 
 /**
  * LetsPeppol Delivery Endpoint

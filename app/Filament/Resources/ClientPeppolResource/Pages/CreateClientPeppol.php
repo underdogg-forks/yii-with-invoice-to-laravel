@@ -9,6 +9,7 @@ class CreateClientPeppol extends CreateRecord
 {
     protected static string $resource = ClientPeppolResource::class;
 
+    #[\Override]
     protected function getRedirectUrl(): string
     {
         return $this->getResource()::getUrl('index');

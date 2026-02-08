@@ -23,6 +23,7 @@ class CustomFieldResource extends Resource
 
     protected static ?string $recordTitleAttribute = 'label';
 
+    #[\Override]
     public static function form(Form $form): Form
     {
         return $form
@@ -56,6 +57,7 @@ class CustomFieldResource extends Resource
             ]);
     }
 
+    #[\Override]
     public static function table(Table $table): Table
     {
         return $table
@@ -109,13 +111,14 @@ class CustomFieldResource extends Resource
                 Tables\Actions\EditAction::make(),
             ])
             ->bulkActions([
-                Tables\Actions\BulkActionGroup::make([
+                Filament\Actions\BulkActionGroup::make([
                     Tables\Actions\DeleteBulkAction::make(),
                 ]),
             ])
             ->defaultSort('order', 'asc');
     }
 
+    #[\Override]
     public static function getRelations(): array
     {
         return [
@@ -123,6 +126,7 @@ class CustomFieldResource extends Resource
         ];
     }
 
+    #[\Override]
     public static function getPages(): array
     {
         return [

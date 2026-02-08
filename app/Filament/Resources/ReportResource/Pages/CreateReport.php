@@ -9,11 +9,13 @@ class CreateReport extends CreateRecord
 {
     protected static string $resource = ReportResource::class;
 
+    #[\Override]
     protected function getRedirectUrl(): string
     {
         return $this->getResource()::getUrl('index');
     }
 
+    #[\Override]
     protected function mutateFormDataBeforeCreate(array $data): array
     {
         $data['generated_by'] = auth()->id() ?? throw new \RuntimeException('User must be authenticated to create reports');

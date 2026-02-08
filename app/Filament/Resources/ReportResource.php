@@ -24,6 +24,7 @@ class ReportResource extends Resource
 
     protected static ?string $recordTitleAttribute = 'name';
 
+    #[\Override]
     public static function form(Form $form): Form
     {
         return $form
@@ -92,6 +93,7 @@ class ReportResource extends Resource
             ]);
     }
 
+    #[\Override]
     public static function table(Table $table): Table
     {
         return $table
@@ -187,13 +189,14 @@ class ReportResource extends Resource
                     ->visible(fn () => false), // Hide until regeneration service is implemented
             ])
             ->bulkActions([
-                Tables\Actions\BulkActionGroup::make([
+                Filament\Actions\BulkActionGroup::make([
                     Tables\Actions\DeleteBulkAction::make(),
                 ]),
             ])
             ->defaultSort('generated_at', 'desc');
     }
 
+    #[\Override]
     public static function getRelations(): array
     {
         return [
@@ -201,6 +204,7 @@ class ReportResource extends Resource
         ];
     }
 
+    #[\Override]
     public static function getPages(): array
     {
         return [
@@ -211,6 +215,7 @@ class ReportResource extends Resource
         ];
     }
 
+    #[\Override]
     public static function getNavigationBadge(): ?string
     {
         $count = static::getModel()::recent(7)->count();

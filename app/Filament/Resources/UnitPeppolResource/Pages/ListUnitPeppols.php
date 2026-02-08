@@ -10,6 +10,7 @@ class ListUnitPeppols extends ListRecords
 {
     protected static string $resource = UnitPeppolResource::class;
 
+    #[\Override]
     protected function getHeaderActions(): array
     {
         return [

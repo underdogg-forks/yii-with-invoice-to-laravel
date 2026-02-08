@@ -10,6 +10,7 @@ class ListTemplates extends ListRecords
 {
     protected static string $resource = TemplateResource::class;
 
+    #[\Override]
     protected function getHeaderActions(): array
     {
         return [

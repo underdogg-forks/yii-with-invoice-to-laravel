@@ -3,7 +3,7 @@
 namespace App\Services\Peppol\EInvoicingBe;
 
 use App\Enums\HttpMethod;
-use App\Services\Peppol\EInvoicingBeClient;
+use App\Services\Peppol\EInvoicfinal final final ingBeClient;
 
 /**
  * eInvoicing.be Participant Lookup Endpoint

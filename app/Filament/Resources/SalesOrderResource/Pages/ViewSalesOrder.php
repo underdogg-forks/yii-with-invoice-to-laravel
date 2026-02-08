@@ -10,6 +10,7 @@ class ViewSalesOrder extends ViewRecord
 {
     protected static string $resource = SalesOrderResource::class;
 
+    #[\Override]
     protected function getHeaderActions(): array
     {
         return [

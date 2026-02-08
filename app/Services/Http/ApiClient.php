@@ -9,7 +9,8 @@ use Illuminate\Support\Facades\Http;
 
 class ApiClient implements ApiClientInterface
 {
-    public function request(HttpMethod $method, string $url, array $options = []): Response
+    #[\Override]
+    public function request(HttpMethod $method, string $url, array $options = []): Response|\GuzzleHttp\Promise\PromiseInterface|\GuzzleHttp\Promise\PromiseInterface|\GuzzleHttp\Promise\PromiseInterface
     {
         $timeout = $options['timeout'] ?? 30;
         $headers = $options['headers'] ?? [];

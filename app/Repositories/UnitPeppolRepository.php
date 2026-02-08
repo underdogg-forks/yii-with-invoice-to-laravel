@@ -32,7 +32,7 @@ class UnitPeppolRepository
         return $unitPeppol->update($data);
     }
 
-    public function delete(UnitPeppol $unitPeppol): bool
+    public function delete(UnitPeppol $unitPeppol): bool|null
     {
         return $unitPeppol->delete();
     }

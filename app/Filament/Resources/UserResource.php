@@ -24,16 +24,19 @@ class UserResource extends Resource
 
     protected static ?string $recordTitleAttribute = 'login';
 
+    #[\Override]
     public static function getNavigationBadge(): ?string
     {
         return static::getModel()::whereNull('email_verified_at')->count() ?: null;
     }
 
+    #[\Override]
     public static function getNavigationBadgeColor(): ?string
     {
         return 'warning';
     }
 
+    #[\Override]
     public static function form(Form $form): Form
     {
         return $form
@@ -108,6 +111,7 @@ class UserResource extends Resource
             ]);
     }
 
+    #[\Override]
     public static function table(Table $table): Table
     {
         return $table
@@ -178,12 +182,13 @@ class UserResource extends Resource
                     ->visible(fn () => auth()->user()->hasRole('admin')),
             ])
             ->bulkActions([
-                Tables\Actions\BulkActionGroup::make([
+                Filament\Actions\BulkActionGroup::make([
                     Tables\Actions\DeleteBulkAction::make(),
                 ]),
             ]);
     }
 
+    #[\Override]
     public static function getRelations(): array
     {
         return [
@@ -191,6 +196,7 @@ class UserResource extends Resource
         ];
     }
 
+    #[\Override]
     public static function getPages(): array
     {
         return [

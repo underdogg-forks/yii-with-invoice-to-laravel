@@ -174,7 +174,7 @@ class EmailTrackingService
     /**
      * Search emails
      */
-    public function searchEmails(string $query, array $filters = [])
+    public function searchEmails(string $query, array $filters = []): \Illuminate\Pagination\LengthAwarePaginator
     {
         $searchQuery = EmailMessage::query()
             ->with(['thread', 'attachments'])

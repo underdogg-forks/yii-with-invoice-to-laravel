@@ -70,7 +70,7 @@ class DateHelper
     /**
      * Parse flexible date input.
      */
-    public function parseFlexibleDate(string $input): Carbon
+    public function parseFlexibleDate(string $input): Carbon|null
     {
         // Handle relative dates
         $input = strtolower(trim($input));
@@ -86,7 +86,7 @@ class DateHelper
     /**
      * Parse date from string.
      */
-    protected function parseDate(string $input): Carbon
+    protected function parseDate(string $input): Carbon|null
     {
         // Try common formats
         $formats = [

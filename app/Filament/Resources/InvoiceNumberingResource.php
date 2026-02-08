@@ -23,6 +23,7 @@ class InvoiceNumberingResource extends Resource
 
     protected static ?string $recordTitleAttribute = 'name';
 
+    #[\Override]
     public static function form(Form $form): Form
     {
         return $form
@@ -76,6 +77,7 @@ class InvoiceNumberingResource extends Resource
             ->columns(2);
     }
 
+    #[\Override]
     public static function table(Table $table): Table
     {
         return $table
@@ -125,7 +127,7 @@ class InvoiceNumberingResource extends Resource
                 Tables\Actions\EditAction::make(),
             ])
             ->bulkActions([
-                Tables\Actions\BulkActionGroup::make([
+                Filament\Actions\BulkActionGroup::make([
                     Tables\Actions\DeleteBulkAction::make()
                         ->action(function ($records) {
                             $deletableRecords = collect();
@@ -161,6 +163,7 @@ class InvoiceNumberingResource extends Resource
             ]);
     }
 
+    #[\Override]
     public static function getRelations(): array
     {
         return [
@@ -168,6 +171,7 @@ class InvoiceNumberingResource extends Resource
         ];
     }
 
+    #[\Override]
     public static function getPages(): array
     {
         return [

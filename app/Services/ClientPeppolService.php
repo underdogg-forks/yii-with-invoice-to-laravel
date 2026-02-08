@@ -22,7 +22,10 @@ class ClientPeppolService
         return $this->repository->findByClientId($clientId);
     }
 
-    public function getAll()
+    /**
+     * @psalm-return \Illuminate\Database\Eloquent\Collection<array-key, \Illuminate\Database\Eloquent\Model>
+     */
+    public function getAll(): \Illuminate\Database\Eloquent\Collection
     {
         return $this->repository->all();
     }
@@ -49,7 +52,7 @@ class ClientPeppolService
         return $this->repository->update($clientPeppol, $data);
     }
 
-    public function delete(int $id): bool
+    public function delete(int $id): bool|null
     {
         $clientPeppol = $this->repository->find($id);
         

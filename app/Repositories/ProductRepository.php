@@ -37,7 +37,7 @@ class ProductRepository
     /**
      * Get all products with pagination
      */
-    public function paginate(int $perPage = 15)
+    public function paginate(int $perPage = 15): \Illuminate\Pagination\LengthAwarePaginator
     {
         return Product::with(['family', 'taxRate'])
             ->orderBy('product_name')

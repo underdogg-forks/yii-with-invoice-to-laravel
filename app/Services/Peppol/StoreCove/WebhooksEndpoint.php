@@ -3,7 +3,7 @@
 namespace App\Services\Peppol\StoreCove;
 
 use App\Enums\HttpMethod;
-use App\Services\Peppol\StoreCoveClient;
+use App\Services\Peppol\Stfinal final final oreCoveClient;
 
 /**
  * StoreCove Webhooks Endpoint

@@ -9,6 +9,7 @@ class CreateSalesOrder extends CreateRecord
 {
     protected static string $resource = SalesOrderResource::class;
 
+    #[\Override]
     protected function getRedirectUrl(): string
     {
         return $this->getResource()::getUrl('index');

@@ -39,7 +39,7 @@ class SalesOrderService
         return $this->repository->create($data);
     }
 
-    public function update(int $id, SalesOrderDTO $dto): SalesOrder
+    public function update(int $id, SalesOrderDTO $dto): SalesOrder|null
     {
         $salesOrder = $this->repository->findById($id);
         
@@ -53,7 +53,7 @@ class SalesOrderService
         return $this->repository->update($salesOrder, $data);
     }
 
-    public function delete(int $id): bool
+    public function delete(int $id): bool|null
     {
         $salesOrder = $this->repository->findById($id);
         
@@ -69,37 +69,55 @@ class SalesOrderService
         return $this->repository->findById($id);
     }
 
-    public function getAll()
+    /**
+     * @psalm-return \Illuminate\Database\Eloquent\Collection<array-key, \Illuminate\Database\Eloquent\Model>
+     */
+    public function getAll(): \Illuminate\Database\Eloquent\Collection
     {
         return $this->repository->getAll();
     }
 
-    public function search(string $term)
+    /**
+     * @psalm-return \Illuminate\Database\Eloquent\Collection<array-key, \Illuminate\Database\Eloquent\Model>
+     */
+    public function search(string $term): \Illuminate\Database\Eloquent\Collection
     {
         return $this->repository->search($term);
     }
 
-    public function getPending()
+    /**
+     * @psalm-return \Illuminate\Database\Eloquent\Collection<array-key, \Illuminate\Database\Eloquent\Model>
+     */
+    public function getPending(): \Illuminate\Database\Eloquent\Collection
     {
         return $this->repository->getPending();
     }
 
-    public function getConfirmed()
+    /**
+     * @psalm-return \Illuminate\Database\Eloquent\Collection<array-key, \Illuminate\Database\Eloquent\Model>
+     */
+    public function getConfirmed(): \Illuminate\Database\Eloquent\Collection
     {
         return $this->repository->getConfirmed();
     }
 
-    public function getCompleted()
+    /**
+     * @psalm-return \Illuminate\Database\Eloquent\Collection<array-key, \Illuminate\Database\Eloquent\Model>
+     */
+    public function getCompleted(): \Illuminate\Database\Eloquent\Collection
     {
         return $this->repository->getCompleted();
     }
 
-    public function getActive()
+    /**
+     * @psalm-return \Illuminate\Database\Eloquent\Collection<array-key, \Illuminate\Database\Eloquent\Model>
+     */
+    public function getActive(): \Illuminate\Database\Eloquent\Collection
     {
         return $this->repository->getActive();
     }
 
-    public function confirm(int $id, int $userId): SalesOrder
+    public function confirm(int $id, int $userId): SalesOrder|null
     {
         $salesOrder = $this->repository->findById($id);
         
@@ -120,7 +138,7 @@ class SalesOrderService
         ]);
     }
 
-    public function markAsProcessing(int $id): SalesOrder
+    public function markAsProcessing(int $id): SalesOrder|null
     {
         $salesOrder = $this->repository->findById($id);
         
@@ -136,7 +154,7 @@ class SalesOrderService
         ]);
     }
 
-    public function complete(int $id, int $userId): SalesOrder
+    public function complete(int $id, int $userId): SalesOrder|null
     {
         $salesOrder = $this->repository->findById($id);
         
@@ -157,7 +175,7 @@ class SalesOrderService
         ]);
     }
 
-    public function cancel(int $id, int $userId, ?string $reason = null): SalesOrder
+    public function cancel(int $id, int $userId, ?string $reason = null): SalesOrder|null
     {
         $salesOrder = $this->repository->findById($id);
         
@@ -215,7 +233,10 @@ class SalesOrderService
         return $invoice;
     }
 
-    public function getByClient(int $clientId)
+    /**
+     * @psalm-return \Illuminate\Database\Eloquent\Collection<array-key, \Illuminate\Database\Eloquent\Model>
+     */
+    public function getByClient(int $clientId): \Illuminate\Database\Eloquent\Collection
     {
         return $this->repository->getByClient($clientId);
     }

@@ -22,13 +22,13 @@ class SalesOrderRepository
         return SalesOrder::create($data);
     }
 
-    public function update(SalesOrder $salesOrder, array $data): SalesOrder
+    public function update(SalesOrder $salesOrder, array $data): SalesOrder|null
     {
         $salesOrder->update($data);
         return $salesOrder->fresh();
     }
 
-    public function delete(SalesOrder $salesOrder): bool
+    public function delete(SalesOrder $salesOrder): bool|null
     {
         return $salesOrder->delete();
     }

@@ -24,6 +24,7 @@ class InvoiceResource extends Resource
 
     protected static ?int $navigationSort = 1;
 
+    #[\Override]
     public static function form(Form $form): Form
     {
         return $form
@@ -155,6 +156,7 @@ class InvoiceResource extends Resource
             ]);
     }
 
+    #[\Override]
     public static function table(Table $table): Table
     {
         return $table
@@ -238,7 +240,7 @@ class InvoiceResource extends Resource
                     ->visible(fn (Invoice $record): bool => $record->invoice_status_id === InvoiceStatusEnum::DRAFT->value),
             ])
             ->bulkActions([
-                Tables\Actions\BulkActionGroup::make([
+                Filament\Actions\BulkActionGroup::make([
                     Tables\Actions\DeleteBulkAction::make(),
                     Tables\Actions\BulkAction::make('mark_as_sent')
                         ->icon('heroicon-o-paper-airplane')
@@ -253,6 +255,7 @@ class InvoiceResource extends Resource
             ->defaultSort('invoice_date_created', 'desc');
     }
 
+    #[\Override]
     public static function getRelations(): array
     {
         return [
@@ -260,6 +263,7 @@ class InvoiceResource extends Resource
         ];
     }
 
+    #[\Override]
     public static function getPages(): array
     {
         return [
@@ -270,6 +274,7 @@ class InvoiceResource extends Resource
         ];
     }
 
+    #[\Override]
     public static function getNavigationBadge(): ?string
     {
         $count = static::getModel()::where('invoice_status_id', InvoiceStatusEnum::DRAFT->value)->count();

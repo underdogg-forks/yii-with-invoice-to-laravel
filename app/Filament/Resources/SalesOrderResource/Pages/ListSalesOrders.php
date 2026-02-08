@@ -10,6 +10,7 @@ class ListSalesOrders extends ListRecords
 {
     protected static string $resource = SalesOrderResource::class;
 
+    #[\Override]
     protected function getHeaderActions(): array
     {
         return [

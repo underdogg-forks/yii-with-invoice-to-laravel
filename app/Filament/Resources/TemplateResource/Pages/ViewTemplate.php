@@ -10,6 +10,7 @@ class ViewTemplate extends ViewRecord
 {
     protected static string $resource = TemplateResource::class;
 
+    #[\Override]
     protected function getHeaderActions(): array
     {
         return [
